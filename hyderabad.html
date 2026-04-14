@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nandini Potdar — STEM Trainer · SuperTeacher Edureforms</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #0a0f1e;
+  --bg2:      #0f1728;
+  --bg3:      #141e35;
+  --surface:  #1a2540;
+  --surface2: #1f2d4a;
+  --teal:     #00c9b1;
+  --teal-d:   #00a394;
+  --teal-glow:rgba(0,201,177,0.15);
+  --amber:    #f59e0b;
+  --amber-glow:rgba(245,158,11,0.12);
+  --rose:     #fb7185;
+  --white:    #f0f4ff;
+  --muted:    #7a8aaa;
+  --border:   rgba(255,255,255,0.07);
+  --font-head:'Syne',sans-serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+/* NOISE TEXTURE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.4;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(10,15,30,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-head);font-size:1rem;font-weight:800;color:var(--teal);letter-spacing:0.03em;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--teal);}
+
+/* HERO */
+.hero{min-height:100vh;padding:100px 5vw 60px;position:relative;display:grid;grid-template-columns:1.15fr 0.85fr;gap:4rem;align-items:center;overflow:hidden;}
+/* background gradient blobs */
+.hero-blob1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,177,0.07),transparent 70%);top:-100px;left:-200px;pointer-events:none;}
+.hero-blob2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.06),transparent 70%);bottom:-100px;right:-100px;pointer-events:none;}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);pointer-events:none;}
+
+.hero-left{position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,201,177,0.08);border:1px solid rgba(0,201,177,0.25);color:var(--teal);font-size:0.67rem;font-weight:600;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;padding:0.38rem 1rem;border-radius:4px;margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+.hero-name{font-family:var(--font-head);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;line-height:0.95;color:var(--white);letter-spacing:-0.02em;opacity:0;animation:fadeUp 0.6s 0.35s forwards;}
+.hero-name .accent{color:var(--teal);display:block;}
+.hero-role{font-size:0.9rem;color:var(--muted);margin:1.2rem 0 2rem;font-weight:400;font-family:var(--font-mono);opacity:0;animation:fadeUp 0.6s 0.5s forwards;line-height:1.6;}
+.hero-role strong{color:var(--amber);}
+
+.hero-pitch{font-size:0.93rem;line-height:1.9;color:#bbc8e0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-left:3px solid var(--teal);padding:1.25rem 1.5rem;border-radius:0 8px 8px 0;max-width:500px;margin-bottom:2.2rem;opacity:0;animation:fadeUp 0.6s 0.65s forwards;}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:0.5rem;opacity:0;animation:fadeUp 0.6s 0.8s forwards;}
+.chip{font-size:0.72rem;font-weight:600;padding:0.32rem 0.85rem;border-radius:4px;border:1px solid;transition:all 0.2s;cursor:default;}
+.chip-teal{background:rgba(0,201,177,0.08);border-color:rgba(0,201,177,0.3);color:var(--teal);}
+.chip-amber{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);color:var(--amber);}
+.chip-rose{background:rgba(251,113,133,0.08);border-color:rgba(251,113,133,0.3);color:var(--rose);}
+.chip:hover{transform:translateY(-2px);}
+
+/* STAT CARDS */
+.hero-right{display:flex;flex-direction:column;gap:1rem;opacity:0;animation:fadeIn 0.8s 1s forwards;position:relative;z-index:1;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat-card.t::after{background:linear-gradient(90deg,var(--teal),transparent);}
+.stat-card.a::after{background:linear-gradient(90deg,var(--amber),transparent);}
+.stat-card.r::after{background:linear-gradient(90deg,var(--rose),transparent);}
+.stat-card:hover{transform:translateX(4px);border-color:rgba(0,201,177,0.2);}
+.stat-label{font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem;}
+.stat-val{font-family:var(--font-head);font-size:1.9rem;font-weight:800;line-height:1;}
+.stat-val.t{color:var(--teal);}
+.stat-val.a{color:var(--amber);}
+.stat-val.r{color:var(--rose);}
+.stat-desc{font-size:0.74rem;color:var(--muted);margin-top:0.3rem;line-height:1.5;}
+.star-row{display:flex;gap:2px;margin-top:0.5rem;}
+.star{width:8px;height:8px;background:var(--amber);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0.5;}
+.star.on{opacity:1;}
+
+/* SECTIONS */
+section{padding:5rem 5vw;position:relative;}
+.eyebrow{font-family:var(--font-mono);font-size:0.62rem;color:var(--teal);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6rem;display:flex;align-items:center;gap:0.6rem;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--teal);}
+.sec-title{font-family:var(--font-head);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:0.7rem;}
+.sec-title .t{color:var(--teal);}
+.sec-title .a{color:var(--amber);}
+.sec-sub{font-size:0.88rem;color:var(--muted);line-height:1.8;max-width:560px;margin-bottom:3rem;}
+.line-div{height:1px;background:linear-gradient(90deg,var(--teal),var(--amber),transparent);opacity:0.2;margin-bottom:3rem;}
+
+/* --- FIT FOR ROLE SECTION --- */
+.fit-section{background:var(--bg2);}
+.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.fit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.6rem 1.4rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.fit-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--teal);transform:scaleY(0);transform-origin:bottom;transition:transform 0.35s;}
+.fit-card:hover::before{transform:scaleY(1);}
+.fit-card:hover{background:var(--surface2);border-color:rgba(0,201,177,0.2);}
+.fit-icon{font-size:1.8rem;margin-bottom:0.9rem;}
+.fit-card h3{font-family:var(--font-head);font-size:0.92rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;}
+.fit-card p{font-size:0.8rem;color:var(--muted);line-height:1.7;}
+.fit-match{display:inline-block;font-family:var(--font-mono);font-size:0.6rem;color:var(--teal);background:rgba(0,201,177,0.08);border:1px solid rgba(0,201,177,0.2);padding:0.15rem 0.55rem;border-radius:3px;margin-top:0.75rem;letter-spacing:0.06em;}
+
+/* WHAT I TEACH */
+.teach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.teach-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.8rem 1.5rem;transition:all 0.35s;position:relative;overflow:hidden;}
+.teach-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--teal-glow),transparent 70%);opacity:0;transition:opacity 0.4s;}
+.teach-card:hover{border-color:rgba(0,201,177,0.25);transform:translateY(-4px);}
+.teach-card:hover::after{opacity:1;}
+.teach-icon{font-size:2rem;margin-bottom:1rem;}
+.teach-card h3{font-family:var(--font-head);font-size:1rem;color:var(--white);margin-bottom:0.6rem;font-weight:700;position:relative;z-index:1;}
+.teach-card p{font-size:0.8rem;color:var(--muted);line-height:1.72;position:relative;z-index:1;}
+.teach-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.75rem;position:relative;z-index:1;}
+.t-tag{background:rgba(0,201,177,0.1);color:var(--teal);font-size:0.63rem;font-weight:600;padding:0.2rem 0.55rem;border-radius:3px;font-family:var(--font-mono);}
+.t-tag.amber{background:rgba(245,158,11,0.1);color:var(--amber);}
+
+/* PROJECTS */
+.projects-section{background:var(--bg2);}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:all 0.3s;position:relative;}
+.proj-card:hover{border-color:rgba(0,201,177,0.25);box-shadow:0 8px 32px rgba(0,201,177,0.08);}
+.proj-num{font-family:var(--font-mono);font-size:0.58rem;color:var(--teal);opacity:0.6;margin-bottom:0.7rem;letter-spacing:0.1em;}
+.proj-icon{font-size:1.6rem;margin-bottom:0.7rem;}
+.proj-title{font-family:var(--font-head);font-size:1rem;color:var(--white);margin-bottom:0.6rem;font-weight:700;line-height:1.3;}
+.proj-stack{display:flex;flex-wrap:wrap;gap:0.32rem;margin-bottom:0.8rem;}
+.p-tag{background:rgba(0,201,177,0.08);color:var(--teal);font-size:0.6rem;font-weight:600;padding:0.16rem 0.5rem;border-radius:3px;font-family:var(--font-mono);}
+.proj-desc{font-size:0.79rem;color:var(--muted);line-height:1.72;margin-bottom:0.8rem;}
+.proj-lesson{font-size:0.75rem;color:var(--amber);font-style:italic;padding-top:0.75rem;border-top:1px solid var(--border);}
+
+/* EXPERIENCE */
+.intern-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.intern-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.8rem;position:relative;overflow:hidden;transition:all 0.3s;}
+.intern-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--teal),var(--amber));}
+.intern-card:hover{background:var(--surface2);border-color:rgba(0,201,177,0.2);}
+.i-badge{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-mono);font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.22rem 0.7rem;border-radius:3px;margin-bottom:0.85rem;margin-right:0.4rem;}
+.i-badge.teal{background:rgba(0,201,177,0.1);color:var(--teal);border:1px solid rgba(0,201,177,0.2);}
+.i-badge.amber{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.2);}
+.intern-co{font-family:var(--font-head);font-size:1rem;color:var(--white);font-weight:700;margin-bottom:0.2rem;}
+.intern-role{font-size:0.75rem;color:var(--teal);margin-bottom:0.2rem;font-weight:600;}
+.intern-date{font-size:0.65rem;color:var(--muted);margin-bottom:1rem;font-family:var(--font-mono);}
+.intern-points{list-style:none;display:flex;flex-direction:column;gap:0.45rem;}
+.intern-points li{font-size:0.79rem;color:#8fa0c0;line-height:1.65;padding-left:1.1rem;position:relative;}
+.intern-points li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:0.62rem;top:0.1rem;}
+.intern-points li.hi{color:var(--amber);}
+.intern-points li.hi::before{color:var(--amber);}
+.intern-link{display:inline-block;margin-top:1rem;font-size:0.62rem;font-family:var(--font-mono);color:var(--teal);text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;}
+.intern-link:hover{color:var(--white);}
+
+/* SKILLS / CLASSROOM */
+.skills-section{background:var(--bg3);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.skill-group h4{font-family:var(--font-head);font-size:0.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;}
+.skill-row{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-pill{background:var(--surface);border:1px solid var(--border);color:#bbc8e0;font-size:0.78rem;font-weight:500;padding:0.45rem 1.1rem;border-radius:4px;transition:all 0.2s;cursor:default;}
+.skill-pill:hover{background:var(--surface2);border-color:rgba(0,201,177,0.3);color:var(--teal);}
+.skill-pill.a:hover{border-color:rgba(245,158,11,0.3);color:var(--amber);}
+
+/* WHY THIS ROLE SECTION */
+.why-section{background:var(--bg);}
+.why-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem 3.5rem;max-width:820px;margin:0 auto;position:relative;overflow:hidden;}
+.why-box::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--teal-glow),transparent 70%);pointer-events:none;}
+.why-quote-mark{font-family:var(--font-head);font-size:6rem;color:var(--teal);opacity:0.15;line-height:0.7;margin-bottom:1rem;}
+.why-box p{font-size:1rem;line-height:1.9;color:#bbc8e0;font-family:var(--font-body);font-style:italic;}
+.why-box cite{display:block;margin-top:1.5rem;font-size:0.7rem;font-style:normal;font-family:var(--font-mono);color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);text-align:center;padding:7rem 5vw;position:relative;overflow:hidden;}
+.cta-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,177,0.07),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.cta h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:1rem;position:relative;font-weight:800;}
+.cta p{font-size:0.9rem;color:var(--muted);max-width:520px;margin:0 auto 2.5rem;line-height:1.8;position:relative;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;}
+.btn-main{background:var(--teal);color:var(--bg);padding:0.85rem 2.2rem;font-size:0.82rem;font-weight:700;border:none;border-radius:6px;text-decoration:none;display:inline-block;transition:all 0.25s;font-family:var(--font-head);letter-spacing:0.03em;}
+.btn-main:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,201,177,0.3);}
+.btn-outline{background:transparent;color:var(--white);padding:0.85rem 2.2rem;font-size:0.82rem;font-weight:600;border:1px solid rgba(255,255,255,0.15);border-radius:6px;text-decoration:none;display:inline-block;transition:all 0.25s;font-family:var(--font-head);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+.cta-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:2.5rem;font-size:0.68rem;color:var(--muted);font-family:var(--font-mono);position:relative;}
+.cta-contact a{color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.cta-contact a:hover{color:var(--teal);}
+
+/* for-role banner */
+.role-banner{background:rgba(0,201,177,0.06);border:1px solid rgba(0,201,177,0.15);border-radius:10px;padding:1rem 1.5rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem;max-width:640px;}
+.role-banner-icon{font-size:1.5rem;}
+.role-banner-text{font-size:0.8rem;color:var(--muted);line-height:1.6;}
+.role-banner-text strong{color:var(--teal);}
+
+footer{background:var(--bg);text-align:center;padding:1.5rem;font-size:0.62rem;color:rgba(255,255,255,0.15);font-family:var(--font-mono);letter-spacing:0.06em;border-top:1px solid var(--border);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay{transition-delay:0.1s;}
+.reveal-delay2{transition-delay:0.2s;}
+
+@media(max-width:900px){
+  .hero,.teach-grid,.proj-grid,.intern-grid,.fit-grid,.skills-grid{grid-template-columns:1fr;}
+  .hero-right{flex-direction:row;flex-wrap:wrap;}
+  .stat-card{flex:1;min-width:140px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nandini Potdar</div>
+  <ul class="nav-links">
+    <li><a href="#fit">Why Me</a></li>
+    <li><a href="#teach">What I Teach</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Applying · STEM Trainer · SuperTeacher Edureforms
+    </div>
+    <h1 class="hero-name">Nandini<span class="accent">Potdar</span></h1>
+    <p class="hero-role">B.Tech Electronics & Telecom · Shivaji University 2025<br>
+      <strong>🏆 SIH 2024 Grand Finalist · Best Performer — Elevate Labs</strong></p>
+    <div class="role-banner" style="opacity:0;animation:fadeUp 0.6s 0.7s forwards">
+      <span class="role-banner-icon">🎯</span>
+      <div class="role-banner-text">
+        I build real robots and deploy AI on hardware — then I explain how it works to students who've never touched a circuit before. <strong>That gap between building and teaching is exactly where I live.</strong>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip chip-teal">Arduino & ESP32</span>
+      <span class="chip chip-teal">Python · C / C++</span>
+      <span class="chip chip-teal">Robotics</span>
+      <span class="chip chip-teal">FPGA / Edge AI</span>
+      <span class="chip chip-amber">🏆 Best Performer</span>
+      <span class="chip chip-amber">🏅 SIH Grand Finalist</span>
+      <span class="chip chip-rose">Hindi · English · Marathi</span>
+      <span class="chip chip-rose">Ready to Relocate</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card t">
+      <div class="stat-label">Academic CGPA</div>
+      <div class="stat-val t">7.76</div>
+      <div class="stat-desc">Shivaji University — Electronics & Telecom</div>
+    </div>
+    <div class="stat-card a">
+      <div class="stat-label">National Competition</div>
+      <div class="stat-val a" style="font-size:1.2rem;">Grand Finalist</div>
+      <div class="stat-desc">Smart India Hackathon 2024 — Top teams nationally</div>
+    </div>
+    <div class="stat-card t">
+      <div class="stat-label">Internship Award</div>
+      <div class="stat-val" style="font-size:1rem;color:var(--amber);">🏆 Best Performer</div>
+      <div class="stat-desc">Elevate Labs AI/ML — among all interns</div>
+      <div class="star-row"><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div></div>
+    </div>
+    <div class="stat-card a">
+      <div class="stat-label">Projects Built & Teachable</div>
+      <div class="stat-val t">04</div>
+      <div class="stat-desc">FPGA · Robotics · Signal Processing · PCB</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY THIS ROLE -->
+<section class="why-section" style="background:var(--bg2)">
+  <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+    <p class="eyebrow" style="justify-content:center;">My Teaching Philosophy</p>
+    <h2 class="sec-title" style="text-align:center;">Why I Want to <span class="t">Teach</span></h2>
+    <div style="height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--amber),transparent);opacity:0.2;margin:1rem auto 0;max-width:360px;"></div>
+  </div>
+  <div class="why-box reveal">
+    <div class="why-quote-mark">"</div>
+    <p>I have always believed the best way to truly understand something is to teach it. Throughout my engineering journey I guided teammates, explained complex ideas in plain words, and presented solutions to national-level juries under pressure. Every time a teammate said "now I get it" — that moment meant more to me than any grade. SuperTeacher's mission — making computers, AI, and robotics real inside school classrooms — is exactly the work I want to do. I don't just want to talk about robots; I want to put one in every student's hands.</p>
+    <cite>— Nandini Potdar</cite>
+  </div>
+</section>
+
+<!-- FIT FOR ROLE -->
+<section class="fit-section" id="fit">
+  <div class="reveal">
+    <p class="eyebrow">Role Alignment</p>
+    <h2 class="sec-title">Why I Fit This <span class="t">Role</span></h2>
+    <p class="sec-sub">Every requirement from the SuperTeacher job description — mapped directly to my real experience.</p>
+    <div class="line-div"></div>
+  </div>
+  <div class="fit-grid reveal">
+    <div class="fit-card">
+      <div class="fit-icon">🏫</div>
+      <h3>School Onboarding Support</h3>
+      <p>SIH 2024 required real-time coordination with a multi-discipline team and communicating our solution to a jury of school administrators and government officials.</p>
+      <span class="fit-match">✓ Matches JD Requirement</span>
+    </div>
+    <div class="fit-card">
+      <div class="fit-icon">👩‍🏫</div>
+      <h3>Deliver Coding & STEM Sessions</h3>
+      <p>Built robotics, Python ML, and PCB design projects from scratch. I can turn each project into a structured, age-appropriate lesson — from zero to working demo.</p>
+      <span class="fit-match">✓ Core Strength</span>
+    </div>
+    <div class="fit-card">
+      <div class="fit-icon">🤝</div>
+      <h3>Teacher Training Coordination</h3>
+      <p>During my internship at Elevate Labs I documented workflows and supported knowledge-sharing across team members — adapting explanations to different skill levels.</p>
+      <span class="fit-match">✓ Transferable Experience</span>
+    </div>
+    <div class="fit-card">
+      <div class="fit-icon">📊</div>
+      <h3>Program Monitoring & Feedback</h3>
+      <p>Analytical mindset from AI/ML internship — I tracked model evaluation metrics, identified gaps, and reported structured findings consistently.</p>
+      <span class="fit-match">✓ Matches JD Requirement</span>
+    </div>
+    <div class="fit-card">
+      <div class="fit-icon">🗺️</div>
+      <h3>Travel to Partner Schools</h3>
+      <p>Based in Maharashtra, open to relocation to Hyderabad and willing to travel 10–15 days/month to partner schools across the assigned region.</p>
+      <span class="fit-match">✓ Ready & Willing</span>
+    </div>
+    <div class="fit-card">
+      <div class="fit-icon">💬</div>
+      <h3>Communication & Multilingual</h3>
+      <p>Fluent in English, Hindi, and Marathi. Presented at national-level SIH Finals before expert juries. Comfortable with principals, teachers, and students.</p>
+      <span class="fit-match">✓ Strong Communicator</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I TEACH -->
+<section id="teach">
+  <div class="reveal">
+    <p class="eyebrow">Curriculum I Can Deliver</p>
+    <h2 class="sec-title">What I Can <span class="t">Teach</span> in Schools</h2>
+    <p class="sec-sub">Hands-on, project-based curriculum for schools — built from my own real engineering experience, not from a textbook.</p>
+    <div class="line-div"></div>
+  </div>
+  <div class="teach-grid reveal">
+    <div class="teach-card">
+      <div class="teach-icon">🤖</div>
+      <h3>Robotics & Hardware</h3>
+      <p>From basic circuits to full robotic systems — making hardware come alive with code. Perfect for school labs with Arduino kits.</p>
+      <div class="teach-tags"><span class="t-tag">Arduino</span><span class="t-tag">ESP32</span><span class="t-tag">Servo Motors</span><span class="t-tag">Sensors</span><span class="t-tag">IoT</span></div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">💻</div>
+      <h3>Coding & Programming</h3>
+      <p>Making programming approachable — from first "Hello World" to building real logic. Comfortable teaching total beginners.</p>
+      <div class="teach-tags"><span class="t-tag">Python</span><span class="t-tag">C / C++</span><span class="t-tag">Embedded C</span><span class="t-tag amber">Beginner-Friendly</span></div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">⚡</div>
+      <h3>Electronics & Circuits</h3>
+      <p>Teaching how electricity powers the world — from basic components to real PCB design. Relatable demos for every age group.</p>
+      <div class="teach-tags"><span class="t-tag">Circuit Design</span><span class="t-tag">PCB Basics</span><span class="t-tag">KiCad</span></div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🧠</div>
+      <h3>AI & Computer Vision</h3>
+      <p>Making AI tangible — showing students how computers can see and understand the world. From concept to live camera demo.</p>
+      <div class="teach-tags"><span class="t-tag">Python + OpenCV</span><span class="t-tag">YOLO Basics</span><span class="t-tag">Edge AI</span></div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🏆</div>
+      <h3>Hackathon & Competition Prep</h3>
+      <p>Guiding students from raw idea to polished presentation — using my SIH Grand Finals experience as a blueprint.</p>
+      <div class="teach-tags"><span class="t-tag amber">SIH Finalist</span><span class="t-tag">Project Planning</span><span class="t-tag">Presentation</span></div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🛠️</div>
+      <h3>STEM Workshops</h3>
+      <p>Designing engaging, hands-on workshops that make science and technology feel like play — for any school, any grade.</p>
+      <div class="teach-tags"><span class="t-tag">Workshop Design</span><span class="t-tag">Project-Based</span><span class="t-tag amber">LMS Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="reveal">
+    <p class="eyebrow">Real Projects — Ready to Teach</p>
+    <h2 class="sec-title">I Built These. <span class="t">I Can Teach These.</span></h2>
+    <p class="sec-sub">Every project I built becomes a classroom lesson plan. Real systems, real code, real learning for students.</p>
+    <div class="line-div"></div>
+  </div>
+  <div class="proj-grid reveal">
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_01 // ROBOTICS</div>
+      <div class="proj-icon">🦾</div>
+      <div class="proj-title">Wi-Fi Controlled Robotic Arm</div>
+      <div class="proj-stack"><span class="p-tag">ESP32</span><span class="p-tag">C++</span><span class="p-tag">Inverse Kinematics</span><span class="p-tag">Sensors</span></div>
+      <div class="proj-desc">Full robotic arm with Wi-Fi control — from hardware wiring to motion algorithms. Closed-loop control with sensor feedback.</div>
+      <div class="proj-lesson">📖 Classroom-perfect: teachable from basic wiring right up to full autonomous motion</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_02 // EDGE AI</div>
+      <div class="proj-icon">🤖</div>
+      <div class="proj-title">YOLO Object Detection on FPGA</div>
+      <div class="proj-stack"><span class="p-tag">ZCU104 FPGA</span><span class="p-tag">YOLOv8</span><span class="p-tag">Python</span><span class="p-tag">PYNQ</span></div>
+      <div class="proj-desc">Deployed real AI object detection on an FPGA — no GPU, no cloud. Near real-time inference on hardware.</div>
+      <div class="proj-lesson">📖 Great for advanced students: from "what is AI" to "how computers actually see"</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_03 // SIH 2024 GRAND FINALS</div>
+      <div class="proj-icon">📡</div>
+      <div class="proj-title">Gunshot Detection System</div>
+      <div class="proj-stack"><span class="p-tag">Python</span><span class="p-tag">TDOA Algorithm</span><span class="p-tag">Microphone Arrays</span></div>
+      <div class="proj-desc">Real-time acoustic detection using microphone arrays. Presented at SIH Grand Finals nationally. Solved a live demo challenge on the spot.</div>
+      <div class="proj-lesson">📖 Motivational story: engineering solves real problems under real pressure</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_04 // PCB DESIGN</div>
+      <div class="proj-icon">⚡</div>
+      <div class="proj-title">12V Power Supply PCB</div>
+      <div class="proj-stack"><span class="p-tag">KiCad</span><span class="p-tag">LM7812</span><span class="p-tag">Schematic Design</span><span class="p-tag">PCB Layout</span></div>
+      <div class="proj-desc">Complete PCB design from schematic to manufacturing-ready output. ERC and DRC verified. Shows students how real boards are made.</div>
+      <div class="proj-lesson">📖 Hands-on introduction: from drawing to real board in student hands</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="eyebrow">Work Experience</p>
+    <h2 class="sec-title">Internship <span class="t">Experience</span></h2>
+    <p class="sec-sub">Real work environments, real problems — and one Best Performer award.</p>
+    <div class="line-div"></div>
+  </div>
+  <div class="intern-grid reveal">
+    <div class="intern-card">
+      <div><span class="i-badge teal">AI / ML Internship</span><span class="i-badge amber">🏆 Best Performer</span></div>
+      <div class="intern-co">Elevate Labs</div>
+      <div class="intern-role">AI/ML Intern</div>
+      <div class="intern-date">Jun 2025 – Jul 2025 · Remote</div>
+      <ul class="intern-points">
+        <li>Real-world AI/ML tasks — data preprocessing, model training and evaluation using Python.</li>
+        <li>Applied analytical techniques to improve model performance across multiple tasks.</li>
+        <li class="hi">🏆 Awarded Best Performer Certificate for outstanding quality and consistency.</li>
+      </ul>
+      <a href="https://elevatelabs.in/" target="_blank" class="intern-link">↗ elevatelabs.in</a>
+    </div>
+    <div class="intern-card">
+      <div><span class="i-badge teal">Hardware Internship</span></div>
+      <div class="intern-co">Telematic Interactive Pvt. Ltd.</div>
+      <div class="intern-role">Engineering Intern</div>
+      <div class="intern-date">1 Month · Electronic Communication & Security Systems</div>
+      <ul class="intern-points">
+        <li>Hands-on with EPABX, CCTV, wireless systems, biometric access and fire alarm systems.</li>
+        <li>Wiring, fault identification and troubleshooting under industry supervision.</li>
+        <li>Practical knowledge directly useful for teaching applied electronics in schools.</li>
+      </ul>
+      <a href="https://www.telematicinteractive.co.in/" target="_blank" class="intern-link">↗ telematicinteractive.co.in</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="reveal">
+    <p class="eyebrow">Skills for the Classroom</p>
+    <h2 class="sec-title">What I Bring to <span class="t">Every Session</span></h2>
+    <div class="line-div"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <h4>Teaching & Communication</h4>
+      <div class="skill-row">
+        <span class="skill-pill">Patient & Encouraging</span>
+        <span class="skill-pill">Simplifies Complex Ideas</span>
+        <span class="skill-pill">English · Hindi · Marathi</span>
+        <span class="skill-pill">Online & In-Person</span>
+        <span class="skill-pill">Project-Based Learning</span>
+        <span class="skill-pill">Adapts to All Levels</span>
+        <span class="skill-pill">Competition Mentoring</span>
+        <span class="skill-pill a">Team Motivator</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Technical & Tools</h4>
+      <div class="skill-row">
+        <span class="skill-pill">MS Word · PowerPoint · Excel</span>
+        <span class="skill-pill">Python · C / C++</span>
+        <span class="skill-pill">Arduino · ESP32</span>
+        <span class="skill-pill">KiCad PCB Design</span>
+        <span class="skill-pill">OpenCV · YOLO</span>
+        <span class="skill-pill">LMS Familiarity</span>
+        <span class="skill-pill a">Curriculum Planning</span>
+        <span class="skill-pill a">School Coordination</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-glow"></div>
+  <h2>Let's Put Robots in Classrooms 🤖</h2>
+  <p>I bring real-world robotics experience, genuine teaching energy, and the commitment to make every student excited about technology — in schools across Hyderabad and beyond.</p>
+  <div class="cta-btns">
+    <a href="mailto:nandinipotdar50@gmail.com" class="btn-main">📧 Get in Touch</a>
+    <a href="https://www.linkedin.com/in/nandini-potdar-567469230" target="_blank" class="btn-outline">LinkedIn Profile</a>
+    <a href="https://github.com/Nandinipotdar363" target="_blank" class="btn-outline">GitHub</a>
+  </div>
+  <div class="cta-contact">
+    <span>📞 <a href="tel:+919960683495">+91 9960683495</a></span>
+    <span>📧 <a href="mailto:nandinipotdar50@gmail.com">nandinipotdar50@gmail.com</a></span>
+    <span>📍 Latur, Maharashtra · Open to Hyderabad</span>
+  </div>
+</section>
+
+<footer>NANDINI POTDAR ·  nandinipotdar50@gmail.com</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
